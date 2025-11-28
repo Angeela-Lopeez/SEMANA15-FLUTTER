@@ -18,11 +18,7 @@ class AppointmentDatabase {
     final databasePath = await getDatabasesPath();
     final path = join(databasePath, 'appointments.db');
 
-    return await openDatabase(
-      path,
-      version: 1,
-      onCreate: _createDatabase,
-    );
+    return await openDatabase(path, version: 1, onCreate: _createDatabase);
   }
 
   Future<void> _createDatabase(Database db, int version) async {
@@ -71,5 +67,29 @@ class AppointmentDatabase {
       where: '${AppointmentFields.id} = ?',
       whereArgs: [id],
     );
+  }
+  // -------------------- USERS --------------------
+
+  Future<int> registerUser(String name, String email, String password) async {
+    final db = await database;
+
+    return await db.insert("users", {
+      "name": name,
+      "email": email,
+      "password": password,
+    });
+  }
+
+  Future<Map<String, dynamic>?> loginUser(String email, String password) async {
+    final db = await database;
+
+    final res = await db.query(
+      "users",
+      where: "email = ? AND password = ?",
+      whereArgs: [email, password],
+    );
+
+    if (res.isNotEmpty) return res.first;
+    return null;
   }
 }

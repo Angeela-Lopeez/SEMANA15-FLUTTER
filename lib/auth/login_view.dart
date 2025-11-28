@@ -17,33 +17,36 @@ class _LoginViewState extends State<LoginView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.background,
-      body: Padding(
-        padding: const EdgeInsets.all(20),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.health_and_safety, size: 80, color: AppTheme.primary),
+            const SizedBox(height: 80),
+            Icon(Icons.health_and_safety, size: 90, color: AppTheme.primary),
             const SizedBox(height: 20),
             const Text(
               "Citas Médicas",
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 28,
+                fontSize: 30,
                 fontWeight: FontWeight.bold,
               ),
             ),
+            const SizedBox(height: 35),
+
+            _buildInput(emailCtrl, "Correo", Icons.email),
+            const SizedBox(height: 16),
+            _buildInput(passCtrl, "Contraseña", Icons.lock, isPass: true),
             const SizedBox(height: 30),
-            buildInput(emailCtrl, "Correo", Icons.email),
-            const SizedBox(height: 15),
-            buildInput(passCtrl, "Contraseña", Icons.lock, isPass: true),
-            const SizedBox(height: 30),
+
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primary,
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 50, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 14),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
               onPressed: () {
                 Navigator.pushReplacement(
@@ -51,15 +54,20 @@ class _LoginViewState extends State<LoginView> {
                   MaterialPageRoute(builder: (_) => const HomeView()),
                 );
               },
-              child: const Text("Ingresar", style: TextStyle(fontSize: 18)),
+              child: const Text(
+                "Ingresar",
+                style: TextStyle(fontSize: 18, color: Colors.white),
+              ),
             ),
+
+            const SizedBox(height: 80),
           ],
         ),
       ),
     );
   }
 
-  Widget buildInput(TextEditingController ctrl, String text, IconData icon,
+  Widget _buildInput(TextEditingController ctrl, String text, IconData icon,
       {bool isPass = false}) {
     return TextField(
       controller: ctrl,
